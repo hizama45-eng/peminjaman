@@ -63,6 +63,7 @@ $data = mysqli_query($conn, "
 <body>
 
 <h2>Daftar Alat</h2>
+<a class="back-button" href="dashboard.php">← Kembali ke Dashboard</a>
 
 <?php while ($row = mysqli_fetch_assoc($data)) { ?>
 

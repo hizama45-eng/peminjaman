@@ -34,6 +34,7 @@ $data = mysqli_query($conn, "
 <body>
 
 <h2>Riwayat Peminjaman</h2>
+<a class="back-button" href="dashboard.php">← Kembali ke Dashboard</a>
 
 <table border="1" cellpadding="8">
 

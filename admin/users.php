@@ -52,6 +52,7 @@ $data = mysqli_query($conn, "SELECT * FROM users");
 <body>
 
 <h2>Data Pengguna</h2>
+<a class="back-button" href="dashboard.php">← Kembali ke Dashboard</a>
 
 <form method="POST">
 

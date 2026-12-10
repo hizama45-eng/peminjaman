@@ -93,6 +93,7 @@ if (isset($_POST['kembalikan'])) {
 <body>
 
 <h2>Proses Pengembalian</h2>
+<a class="back-button" href="dashboard.php">← Kembali ke Dashboard</a>
 
 <form method="POST">
 

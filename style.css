@@ -550,3 +550,202 @@ body:not(.login-page) > a {
         overflow-x: auto;
     }
 }
+
+/* PAGE CONTENT POLISH */
+body:not(.login-page) {
+    background:
+        radial-gradient(ellipse at 12% 0, rgba(49, 94, 251, .07), transparent 34%),
+        var(--bg);
+}
+
+.main-content {
+    max-width: 1160px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.topbar {
+    box-shadow: 0 8px 24px rgba(23, 32, 51, .04);
+}
+
+.topbar p {
+    color: var(--muted);
+}
+
+.dashboard-cards {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    position: relative;
+    min-height: 150px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(23, 32, 51, .04);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(23, 32, 51, .08);
+}
+
+.stat-card::after {
+    position: absolute;
+    right: -22px;
+    bottom: -36px;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: rgba(49, 94, 251, .08);
+    content: "";
+}
+
+.stat-card:nth-child(2)::after {
+    background: rgba(14, 165, 133, .09);
+}
+
+.stat-card:nth-child(3)::after {
+    background: rgba(245, 158, 11, .11);
+}
+
+.stat-card h3 {
+    position: relative;
+    z-index: 1;
+    font-size: 32px;
+    letter-spacing: -1px;
+}
+
+.card {
+    box-shadow: 0 8px 24px rgba(23, 32, 51, .04);
+}
+
+.card-header {
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.card > a {
+    margin: 0 8px 8px 0;
+}
+
+body:not(.login-page) > h1,
+body:not(.login-page) > h2 {
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: clamp(22px, 3vw, 28px);
+    letter-spacing: -.7px;
+}
+
+body:not(.login-page) > p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+body:not(.login-page) > hr {
+    max-width: 1100px;
+    margin: 28px auto;
+    border: 0;
+    border-top: 1px solid var(--border);
+}
+
+body:not(.login-page) > table {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgba(23, 32, 51, .04);
+}
+
+table th {
+    padding: 15px 16px;
+    background: #f2f5fc;
+    color: #64748b;
+    font-size: 10px;
+    letter-spacing: .7px;
+}
+
+table td {
+    padding: 15px 16px;
+    vertical-align: middle;
+}
+
+table tr:last-child td {
+    border-bottom: 0;
+}
+
+body:not(.login-page) > ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 18px;
+    list-style: none;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgba(23, 32, 51, .04);
+}
+
+body:not(.login-page) > ul a {
+    display: inline-flex;
+    padding: 10px 14px;
+    border-radius: 9px;
+    background: #eef2ff;
+    color: var(--primary);
+    font-weight: 700;
+    transition: background .2s, color .2s;
+}
+
+body:not(.login-page) > ul a:hover {
+    background: var(--primary);
+    color: white;
+}
+
+body:not(.login-page) > form input,
+body:not(.login-page) > form select,
+body:not(.login-page) > form textarea {
+    transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+body:not(.login-page) > form input:focus,
+body:not(.login-page) > form select:focus,
+body:not(.login-page) > form textarea:focus {
+    box-shadow: 0 0 0 4px rgba(49, 94, 251, .1);
+}
+
+body:not(.login-page) > a.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 auto 18px;
+    padding: 10px 15px;
+    border: 1px solid rgba(49, 94, 251, .2);
+    border-radius: 9px;
+    background: white;
+    color: var(--primary);
+    font-weight: 700;
+    transition: background .2s, color .2s, transform .2s;
+}
+
+body:not(.login-page) > a.back-button:hover {
+    transform: translateX(-2px);
+    background: var(--primary);
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    body:not(.login-page) > form {
+        padding: 17px;
+    }
+}
