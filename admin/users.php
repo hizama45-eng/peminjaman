@@ -7,23 +7,25 @@ if (!isset($_SESSION['id_user']) ||
 }
 
 // TAMBAH DATA
-if (isset($_POST['tambah'])) {
-
+if(isset($_POST['tambah'])){
     $nama = $_POST['nama'];
     $username = $_POST['username'];
-    $password = password_hash(
-        $_POST['password'],
-        PASSWORD_DEFAULT
-    );
+    $password = $_POST['password'];
     $role = $_POST['role'];
     $telp = $_POST['telp'];
 
-    mysqli_query($conn, "
-        INSERT INTO users
-        (nama_lengkap, username, password, role, no_telp)
-        VALUES
-        ('$nama', '$username', '$password', '$role', '$telp')
-    ");
+    // CEK DULU, USERNAME UDAH ADA APA BELUM
+    $cek = mysqli_query($conn, "SELECT * FROM users WHERE username='$username'");
+    if(mysqli_num_rows($cek) > 0){
+        echo "<script>alert('Username sudah dipakai');</script>";
+    } else {
+        mysqli_query($conn, "
+            INSERT INTO users
+            (nama_lengkap, username, password, role, no_telp)
+            VALUES
+            ('$nama', '$username', '$password', '$role', '$telp')
+        ");
+    }
 }
 
 // HAPUS DATA
