@@ -42,12 +42,26 @@ if (isset($_POST['tolak'])) {
 
 // DATA PENGAJUAN
 $data = mysqli_query($conn, "
-    SELECT peminjaman.*, users.nama_lengkap
+    SELECT peminjaman.*,
+        users.nama_lengkap,
+        (
+            SELECT GROUP_CONCAT(
+                CONCAT(alat.nama_alat, ' x ', detail_peminjaman.jumlah)
+                ORDER BY alat.nama_alat
+                SEPARATOR ', '
+            )
+            FROM detail_peminjaman
+            JOIN alat ON alat.id_alat = detail_peminjaman.id_alat
+            WHERE detail_peminjaman.id_peminjaman = peminjaman.id_peminjaman
+        ) AS detail_alat
     FROM peminjaman
     JOIN users
     ON peminjaman.id_user=users.id_user
     ORDER BY tgl_pengajuan DESC
 ");
+
+$pesan = $_SESSION['petugas_flash'] ?? null;
+unset($_SESSION['petugas_flash']);
 ?>
 
 <!DOCTYPE html>
@@ -61,12 +75,19 @@ $data = mysqli_query($conn, "
 <body>
 
 <h2>Data Pengajuan Peminjaman</h2>
-<a class="back-button" href="dashboard.php">← Kembali ke Dashboard</a>
+<a class="back-button" href="../index.php">← Kembali ke Home</a>
+
+<?php if ($pesan) { ?>
+    <div class="page-message alert alert-<?= $pesan['type'] === 'success' ? 'success' : 'danger' ?>">
+        <?= htmlspecialchars($pesan['message'], ENT_QUOTES, 'UTF-8') ?>
+    </div>
+<?php } ?>
 
 <table border="1" cellpadding="8">
 
 <tr>
     <th>Peminjam</th>
+    <th>Nama Barang</th>
     <th>Tanggal Pinjam</th>
     <th>Tanggal Kembali</th>
     <th>Status</th>
@@ -77,13 +98,22 @@ $data = mysqli_query($conn, "
 
 <tr>
 
-    <td><?= htmlspecialchars($row['nama_lengkap']) ?></td>
+    <td><?= htmlspecialchars($row['nama_lengkap'], ENT_QUOTES, 'UTF-8') ?></td>
 
-    <td><?= $row['tgl_pinjam'] ?></td>
+    <td><?= htmlspecialchars($row['detail_alat'] ?? 'Detail alat tidak tersedia', ENT_QUOTES, 'UTF-8') ?></td>
 
-    <td><?= $row['tgl_kembali_rencana'] ?></td>
+    <td><?= htmlspecialchars($row['tgl_pinjam'], ENT_QUOTES, 'UTF-8') ?></td>
 
-    <td><?= $row['status'] ?></td>
+    <td><?= htmlspecialchars($row['tgl_kembali_rencana'], ENT_QUOTES, 'UTF-8') ?></td>
+
+    <td>
+        <?= htmlspecialchars(ucfirst($row['status']), ENT_QUOTES, 'UTF-8') ?>
+        <?php if ($row['status'] === 'ditolak' && !empty($row['alasan_penolakan'])) { ?>
+            <small class="loan-note">
+                Alasan: <?= htmlspecialchars($row['alasan_penolakan'], ENT_QUOTES, 'UTF-8') ?>
+            </small>
+        <?php } ?>
+    </td>
 
     <td>
 
@@ -110,15 +140,18 @@ $data = mysqli_query($conn, "
 
         <?php if ($row['status'] == 'disetujui') { ?>
 
-            <form method="POST"
-                  action="proses_diambil.php">
+            <?php if ((int) $row['id_petugas'] === (int) $_SESSION['id_user']) { ?>
+                <form method="POST" action="proses_diambil.php">
 
-                <input type="hidden" name="id"
-                       value="<?= $row['id_peminjaman'] ?>">
+                    <input type="hidden" name="id"
+                           value="<?= (int) $row['id_peminjaman'] ?>">
 
-                <button name="diambil">Konfirmasi Diambil</button>
+                    <button name="diambil">Konfirmasi Diambil</button>
 
-            </form>
+                </form>
+            <?php } else { ?>
+                <span>Ditangani petugas lain</span>
+            <?php } ?>
 
         <?php } ?>
 

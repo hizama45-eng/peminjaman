@@ -31,7 +31,18 @@ $dipinjam = mysqli_fetch_assoc(mysqli_query($conn, "
 
 // Mengambil pengajuan terbaru
 $data = mysqli_query($conn, "
-    SELECT peminjaman.*, users.nama_lengkap
+    SELECT peminjaman.*,
+        users.nama_lengkap,
+        (
+            SELECT GROUP_CONCAT(
+                CONCAT(alat.nama_alat, ' x ', detail_peminjaman.jumlah)
+                ORDER BY alat.nama_alat
+                SEPARATOR ', '
+            )
+            FROM detail_peminjaman
+            JOIN alat ON alat.id_alat = detail_peminjaman.id_alat
+            WHERE detail_peminjaman.id_peminjaman = peminjaman.id_peminjaman
+        ) AS detail_alat
     FROM peminjaman
     JOIN users
     ON peminjaman.id_user = users.id_user
@@ -84,6 +95,7 @@ $data = mysqli_query($conn, "
     <tr>
         <th>ID Peminjaman</th>
         <th>Nama Peminjam</th>
+        <th>Nama Barang</th>
         <th>Tanggal Pinjam</th>
         <th>Tanggal Kembali</th>
         <th>Status</th>
@@ -93,9 +105,10 @@ $data = mysqli_query($conn, "
     <tr>
         <td><?= $row['id_peminjaman'] ?></td>
         <td><?= htmlspecialchars($row['nama_lengkap']) ?></td>
-        <td><?= $row['tgl_pinjam'] ?></td>
-        <td><?= $row['tgl_kembali_rencana'] ?></td>
-        <td><?= $row['status'] ?></td>
+        <td><?= htmlspecialchars($row['detail_alat'] ?? 'Detail alat tidak tersedia', ENT_QUOTES, 'UTF-8') ?></td>
+        <td><?= htmlspecialchars($row['tgl_pinjam'], ENT_QUOTES, 'UTF-8') ?></td>
+        <td><?= htmlspecialchars($row['tgl_kembali_rencana'], ENT_QUOTES, 'UTF-8') ?></td>
+        <td><?= htmlspecialchars($row['status'], ENT_QUOTES, 'UTF-8') ?></td>
     </tr>
     <?php } ?>
 </table>

@@ -60,7 +60,7 @@ $data = mysqli_query($conn, "
 <body>
 
 <h2>Data Alat Olahraga</h2>
-<a class="back-button" href="dashboard.php">← Kembali ke Dashboard</a>
+<a class="back-button" href="../index.php">← Kembali ke Home</a>
 
 <form method="POST">
 

@@ -734,6 +734,184 @@ body:not(.login-page) > a.back-button:hover {
     color: white;
 }
 
+.category-section {
+    max-width: 1100px;
+    margin: 0 auto 24px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: white;
+    box-shadow: 0 8px 24px rgba(23, 32, 51, .04);
+}
+
+.category-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.category-header h3 {
+    margin: 2px 0 4px;
+    color: var(--dark);
+    font-size: 20px;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.category-description,
+.equipment-description {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.category-count {
+    flex: 0 0 auto;
+    padding: 7px 11px;
+    border-radius: 20px;
+    background: #eef2ff;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.equipment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 16px;
+    padding-top: 18px;
+}
+
+.equipment-card {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fcfdff;
+}
+
+.equipment-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.equipment-card h4 {
+    margin-bottom: 5px;
+    color: var(--dark);
+    font-size: 15px;
+}
+
+.equipment-code {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.equipment-description {
+    margin: 12px 0;
+    font-size: 12px;
+}
+
+.borrow-form {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.borrow-fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.borrow-fields .form-group {
+    min-width: 0;
+    margin-bottom: 12px;
+}
+
+.borrow-fields label {
+    font-size: 10px;
+}
+
+.borrow-fields input {
+    min-width: 0;
+    padding: 9px 7px;
+    font-size: 11px;
+}
+
+.borrow-form button {
+    width: 100%;
+}
+
+.borrow-form button:disabled {
+    cursor: wait;
+    opacity: .7;
+}
+
+.cancel-button {
+    min-height: 34px;
+    padding: 7px 11px;
+    background: #fff0f0;
+    color: #dc4545;
+    white-space: nowrap;
+}
+
+.cancel-button:hover {
+    background: #dc4545;
+    color: white;
+}
+
+.empty-state {
+    max-width: 1100px;
+    margin: 0 auto 20px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.loan-table {
+    min-width: 980px;
+}
+
+.loan-table td {
+    line-height: 1.5;
+}
+
+.loan-note {
+    display: block;
+    margin-top: 6px;
+    color: #b42318;
+}
+
+.empty-table {
+    padding: 28px;
+    color: var(--muted);
+    text-align: center;
+}
+
+body:not(.login-page) > div.page-message {
+    max-width: 1100px;
+    padding: 14px 18px;
+}
+
+body:not(.login-page) > div.page-message.alert-success {
+    background: #e8f8ef;
+    color: #159653;
+}
+
+body:not(.login-page) > div.page-message.alert-danger {
+    background: #fff0f0;
+    color: #dc4545;
+}
+
 @media (max-width: 600px) {
     .dashboard-cards {
         grid-template-columns: 1fr;
@@ -747,5 +925,17 @@ body:not(.login-page) > a.back-button:hover {
 
     body:not(.login-page) > form {
         padding: 17px;
+    }
+
+    .category-section {
+        padding: 17px;
+    }
+
+    .equipment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .borrow-fields {
+        grid-template-columns: 1fr;
     }
 }

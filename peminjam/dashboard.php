@@ -36,7 +36,17 @@ $aktif = mysqli_fetch_assoc(mysqli_query($conn, "
 
 // Riwayat peminjaman
 $data = mysqli_query($conn, "
-    SELECT *
+    SELECT peminjaman.*,
+        (
+            SELECT GROUP_CONCAT(
+                CONCAT(alat.nama_alat, ' x ', detail_peminjaman.jumlah)
+                ORDER BY alat.nama_alat
+                SEPARATOR ', '
+            )
+            FROM detail_peminjaman
+            JOIN alat ON alat.id_alat = detail_peminjaman.id_alat
+            WHERE detail_peminjaman.id_peminjaman = peminjaman.id_peminjaman
+        ) AS detail_alat
     FROM peminjaman
     WHERE id_user = $id_user
     ORDER BY id_peminjaman DESC
@@ -86,18 +96,41 @@ $data = mysqli_query($conn, "
 <table border="1" cellpadding="8">
     <tr>
         <th>ID Peminjaman</th>
+        <th>Nama Barang</th>
         <th>Tanggal Pinjam</th>
         <th>Tanggal Kembali</th>
         <th>Status</th>
+        <th>Aksi</th>
     </tr>
 
     <?php while ($row = mysqli_fetch_assoc($data)) { ?>
 
     <tr>
         <td><?= $row['id_peminjaman'] ?></td>
-        <td><?= $row['tgl_pinjam'] ?></td>
-        <td><?= $row['tgl_kembali_rencana'] ?></td>
-        <td><?= $row['status'] ?></td>
+        <td><?= htmlspecialchars($row['detail_alat'] ?? 'Detail alat tidak tersedia', ENT_QUOTES, 'UTF-8') ?></td>
+        <td><?= htmlspecialchars($row['tgl_pinjam'], ENT_QUOTES, 'UTF-8') ?></td>
+        <td><?= htmlspecialchars($row['tgl_kembali_rencana'], ENT_QUOTES, 'UTF-8') ?></td>
+        <td>
+            <?= htmlspecialchars(ucfirst($row['status']), ENT_QUOTES, 'UTF-8') ?>
+            <?php if ($row['status'] === 'ditolak' && !empty($row['alasan_penolakan'])) { ?>
+                <small class="loan-note">
+                    Alasan penolakan: <?= htmlspecialchars($row['alasan_penolakan'], ENT_QUOTES, 'UTF-8') ?>
+                </small>
+            <?php } ?>
+        </td>
+        <td>
+            <?php if ($row['status'] === 'menunggu') { ?>
+                <form method="POST" action="batalkan.php"
+                      onsubmit="return confirm('Yakin ingin membatalkan pengajuan ini?')">
+                    <input type="hidden" name="id" value="<?= (int) $row['id_peminjaman'] ?>">
+                    <button class="btn btn-danger cancel-button" type="submit" name="batalkan">
+                        Batalkan
+                    </button>
+                </form>
+            <?php } else { ?>
+                -
+            <?php } ?>
+        </td>
     </tr>
 
     <?php } ?>

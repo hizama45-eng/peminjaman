@@ -45,7 +45,7 @@ $data = mysqli_query($conn, "SELECT * FROM kategori");
 <body>
 
 <h2>Data Kategori</h2>
-<a class="back-button" href="dashboard.php">← Kembali ke Dashboard</a>
+<a class="back-button" href="../index.php">← Kembali ke Home</a>
 
 <form method="POST">
 
