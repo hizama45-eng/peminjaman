@@ -52,6 +52,16 @@ $data = mysqli_query($conn, "
 ");
 ?>
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Alat</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
 <h2>Daftar Alat</h2>
 
 <?php while ($row = mysqli_fetch_assoc($data)) { ?>
@@ -84,3 +94,6 @@ $data = mysqli_query($conn, "
 </div>
 
 <?php } ?>
+
+</body>
+</html>

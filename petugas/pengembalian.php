@@ -82,6 +82,16 @@ if (isset($_POST['kembalikan'])) {
 }
 ?>
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proses Pengembalian</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
 <h2>Proses Pengembalian</h2>
 
 <form method="POST">
@@ -110,3 +120,6 @@ if (isset($_POST['kembalikan'])) {
     </button>
 
 </form>
+
+</body>
+</html>

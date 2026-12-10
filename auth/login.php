@@ -41,18 +41,51 @@ if (isset($_POST['login'])) {
 }
 ?>
 
-<h2>Login Peminjaman Alat</h2>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Peminjaman Alat</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="login-page">
 
-<form method="POST">
-    <input type="text" name="username"
-           placeholder="Username" required>
+<div class="login-card">
+    <h2>Login Peminjaman Alat</h2>
+    <p class="subtitle">Masuk untuk mengelola peminjaman alat</p>
 
-    <input type="password" name="password"
-           placeholder="Password" required>
+    <?php if (isset($_GET['daftar']) && $_GET['daftar'] === 'berhasil') { ?>
+        <div class="alert alert-success">Akun berhasil dibuat. Silakan login.</div>
+    <?php } ?>
 
-    <button type="submit" name="login">
-        Login
-    </button>
-</form>
+    <form method="POST">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input id="username" type="text" name="username"
+                   placeholder="Masukkan username" required autofocus>
+        </div>
 
-<?= isset($pesan) ? $pesan : "" ?>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password"
+                   placeholder="Masukkan password" required>
+        </div>
+
+        <?php if (isset($pesan)) { ?>
+            <div class="alert alert-danger"><?= htmlspecialchars($pesan) ?></div>
+        <?php } ?>
+
+        <button type="submit" name="login" style="width: 100%;">
+            Login
+        </button>
+    </form>
+
+    <p class="register-prompt">
+        Belum punya akun?
+        <a class="register-link" href="daftar.php">Daftar sebagai peminjam</a>
+    </p>
+</div>
+
+</body>
+</html>

@@ -50,6 +50,16 @@ $data = mysqli_query($conn, "
 ");
 ?>
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengajuan Peminjaman</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
 <h2>Data Pengajuan Peminjaman</h2>
 
 <table border="1" cellpadding="8">
@@ -118,3 +128,6 @@ $data = mysqli_query($conn, "
 <?php } ?>
 
 </table>
+
+</body>
+</html>
