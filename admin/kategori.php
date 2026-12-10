@@ -34,6 +34,16 @@ if (isset($_GET['hapus'])) {
 $data = mysqli_query($conn, "SELECT * FROM kategori");
 ?>
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Kategori</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
 <h2>Data Kategori</h2>
 
 <form method="POST">
@@ -71,3 +81,6 @@ $data = mysqli_query($conn, "SELECT * FROM kategori");
 <?php } ?>
 
 </table>
+
+</body>
+</html>

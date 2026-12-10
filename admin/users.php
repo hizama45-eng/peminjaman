@@ -41,6 +41,16 @@ if (isset($_GET['hapus'])) {
 $data = mysqli_query($conn, "SELECT * FROM users");
 ?>
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Pengguna</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
 <h2>Data Pengguna</h2>
 
 <form method="POST">
@@ -96,3 +106,6 @@ $data = mysqli_query($conn, "SELECT * FROM users");
 <?php } ?>
 
 </table>
+
+</body>
+</html>
